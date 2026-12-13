@@ -1,0 +1,22 @@
+# Only project sources belong in the public tree. Put episode files in work/.
+/work/
+/dist/
+/records/
+/PROJECT_CONTEXT.md
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+*.log
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.zip
+submission.json
+observed.json
+event_candidates.json

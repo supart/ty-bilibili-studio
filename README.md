@@ -1,0 +1,100 @@
+![TY Bilibili Studio · 视频制作与 B 站投稿助手 · 发布由你决定](docs/ty-studio.png)
+
+# TY Bilibili Studio
+
+**简体中文** · [English](README.en.md) · [离线试跑](#离线试跑) · [直接用成片投稿](#直接用成片投稿) · [MIT](LICENSE)
+
+把成片、两张封面和文案交给 Codex，让它核对文件，在 B 站创作中心上传、填表、保存草稿，再把编辑页交还给你。**最终发布由你亲自点击。**
+
+我是独立开发者方汤圆。第一次做游戏宣传片时，我在上传过程中改了标题，还要给首页和个人空间分别换封面。第二次，我把这些操作做成了一个 Skill，拿它上传了介绍这个 Skill 的视频。这个仓库保留了我最在意的三个细节。
+
+- **你改过的标题优先。** 草稿恢复后按网页上的完整标题核对，连空格和标点一起保留。
+- **封面分开检查。** 4:3 给首页推荐，16:9 给个人空间。支持独立构图时，分别选图再看预览。
+- **存完再打开。** 从草稿箱找到同一条稿件，核对简介、话题、封面和声明。缺了哪一项就列出来。
+
+## 直接用成片投稿
+
+安装后，把下面这段发给 Codex。文件名替换成你自己的，先在可供 Codex 操作的浏览器里登录 B 站。
+
+```text
+$ty-bilibili-studio
+请把本期目录里的 成片.mp4 上传到 B 站，按普通投稿准备。
+首页用 首页.jpg，个人空间用 横版.jpg，标题、简介、标签见 投稿文案.md。
+保留我在网页上改过的标题和合集。保存草稿后重新打开，列出需要我核对的地方。
+最后由我手动发布。
+```
+
+要换一种投稿方式，只需改第一句。没指定时，助手会先问一次。续接同一稿件会沿用本期选择。
+
+| 你想做什么 | 可以直接说 |
+| --- | --- |
+| 仅本地检查 | `只检查视频、双封面和章节时间，生成预览，不上传。` |
+| 普通投稿 | `按普通稿准备，检查有没有带入上期活动。` |
+| 指定活动 | `参加我给的活动，先看官方细则，再核对标题后缀和官方话题。` |
+| 找活动 | `帮我找适合这条开发实录的 B 站活动，列出截止时间、参赛要求和原文，等我选。` |
+| 断点恢复 | `从草稿箱找回上一条，保留我改的标题，检查是否漏了个人空间封面，不要重传。` |
+
+遇到登录、验证码或新协议，由你在浏览器里处理。活动有自动化限制时，相关操作交给作者。工具不会代发评论、私信、开通推广或设置定时发布。
+
+## 安装
+
+本地工具使用 **Python 3.11+**。请先准备 `ffmpeg` 和 `ffprobe`，确保终端能运行这两个命令。建议在独立 Python 环境内安装依赖。以下命令从你放置项目的位置开始运行。
+
+```sh
+git clone https://github.com/supart/ty-bilibili-studio.git
+cd ty-bilibili-studio
+python -m pip install -r skills/ty-bilibili-studio/requirements.txt
+python tools/install.py
+```
+
+安装器只复制 [Skill 目录](skills/ty-bilibili-studio) 到 `~/.agents/skills/ty-bilibili-studio`，遇到已有安装会停下。使用自定义目录时运行 `python tools/install.py --skills-dir "你的 skills 目录"`。也可直接复制整个 `skills/ty-bilibili-studio` 文件夹。打开新会话，输入 `$ty-bilibili-studio` 调用。
+
+如果 Python 命令在你的系统中叫 `python3`，请相应替换。FFmpeg 未加入 PATH 时可用环境变量 `BILI_FFMPEG`、`BILI_FFPROBE` 指向可执行文件。让运行 Skill 的终端使用同一个 Python 环境。
+
+## 离线试跑
+
+在仓库根目录运行以下命令，无需安装 Skill、登录 B 站或提供自己的素材。
+
+```sh
+python -X utf8 examples/offline_demo.py
+```
+
+打开 `work/demo/preview.md`。你会看到一个 2 秒测试片的文件名、画幅、帧率、两张封面、文案和章节。演示同时生成 `submission.json`，可以对照它学习如何填写清单。再次试跑可指定新目录 `--out work/demo2`。
+
+试着把 `home.jpg` 换成一张横图，再运行下面的命令。预检会指出画幅或文件指纹发生了变化。
+
+```sh
+python -X utf8 skills/ty-bilibili-studio/scripts/prepare_submission.py work/demo/submission.json
+```
+
+## 从录屏开始制作
+
+```text
+$ty-bilibili-studio
+从我的产品录屏剪一条 80 秒横屏演示。开头先给结果，中间保留一段完整操作。
+帮我写分镜和旁白，字幕用空格表示停顿，导出 SRT 和 ASS。
+交付两个比例的封面、成片和投稿文案。这次只做本地交付。
+```
+
+| 阶段 | 工作方式 |
+| --- | --- |
+| [策划与分镜](skills/ty-bilibili-studio/references/视频策划与分镜.md) | 围绕一个能在实录中看见的结果安排开场、实操和片尾 |
+| [录制与剪辑](skills/ty-bilibili-studio/references/自动录制与剪辑.md) | 根据已有工程和素材编排录制、选镜和渲染，保留原始文件 |
+| [旁白与字幕](skills/ty-bilibili-studio/references/配音字幕与混音.md) | 默认给原始旁白加 10% 振幅，检查峰值及原声留白。字幕去句读，保留 `4:3`、`app.js` 等技术符号 |
+| [封面](skills/ty-bilibili-studio/references/封面制作规范.md) | 分别构图，缩到小图检查标题、人物和边缘 |
+| [活动](skills/ty-bilibili-studio/references/活动投稿检查.md) | 查官方细则、时长、首发要求和指定话题，等作者选择 |
+| [投稿与恢复](skills/ty-bilibili-studio/references/B站投稿实操.md) | 核对文件行的上传完成状态，保存后回读网页，再交给作者 |
+
+## 运行边界
+
+仓库包含 [Skill 指令](skills/ty-bilibili-studio/SKILL.md)、[制作偏好](skills/ty-bilibili-studio/defaults.json)、[本地脚本](skills/ty-bilibili-studio/scripts) 和 [清单模板](skills/ty-bilibili-studio/assets)。Python 脚本负责媒体检查、字幕处理、旁白增益和核对记录。具体影片的镜头、剪辑和渲染由 Codex 根据你的素材与可用工具完成。
+
+网页操作需要支持浏览器控制和本地选文件的环境，以及你的授权和登录状态。只有本地脚本时，可以生成预览并手工填表。`review_ready` 表示提供的网页记录与计划相符，平台转码、审核和活动资格需分别确认。
+
+TY Voice 的 `ty-tts` 与 FHL 图片生成是可选工具，需另行安装和授权。已有配音和封面可直接复用。仓库不含这些服务、模型、账号信息或原始影片。请把每期材料放在单独的目录中，分享问题时去掉私人路径、草稿链接和未公开文案。
+
+## 开发与反馈
+
+在仓库根目录运行 `python -X utf8 -m unittest discover -s tests -v`。测试使用临时合成素材，覆盖旁白实际解码、字幕往返转换、文件错配、活动话题和草稿状态。欢迎在 [Issues](https://github.com/supart/ty-bilibili-studio/issues) 提供脱敏的复现步骤和实际结果。
+
+方汤圆 · [@supart](https://github.com/supart) · [MIT License](LICENSE) · 独立开发，与哔哩哔哩官方无隶属关系。

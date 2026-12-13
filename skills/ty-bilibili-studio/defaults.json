@@ -1,0 +1,8 @@
+{
+  "voice": "短视频up主男青年",
+  "narration_gain": 1.10,
+  "subtitle_policy": "zh_no_punctuation_spaces",
+  "cover_ratios": ["16:9", "4:3"],
+  "upload_mode": "ask",
+  "final_submit": "human_only"
+}

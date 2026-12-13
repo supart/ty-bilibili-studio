@@ -1,0 +1,22 @@
+{
+  "submission_mode": "normal",
+  "event_source": null,
+  "title": "一个镜头的两种封面",
+  "title_source": "generated",
+  "description": "用同一个镜头演示两种构图。\n\n00:00 首页推荐\n00:01 个人空间",
+  "type": "自制",
+  "categories": ["软件应用"],
+  "tags": ["视频剪辑", "封面设计"],
+  "ai_note": "",
+  "manual": ["检查预览和素材授权，由作者决定是否发布"],
+  "state": "prepared",
+  "stop": "human_review",
+  "save_draft_if_available": true,
+  "submitted": false,
+  "scheduled": false,
+  "video": {"path": "video.mp4", "sha256": ""},
+  "covers": {
+    "4:3": {"path": "home.jpg", "sha256": ""},
+    "16:9": {"path": "space.jpg", "sha256": ""}
+  }
+}
