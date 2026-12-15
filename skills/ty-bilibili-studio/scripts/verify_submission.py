@@ -47,7 +47,11 @@ def compare(m, observed):
     check(observed.get("cover_preview_ok") is True, "封面裁切")
     if m.get("save_draft_if_available"):
         check(observed.get("draft_status") in ["saved", "auto_saved", "unavailable"], "草稿保存结果")
-    check(observed.get("editor_open") is True, "编辑页未保留")
+    page_retained = observed.get("editor_open") is True or (
+        observed.get("draft_list_open") is True
+        and observed.get("draft_status") in ["saved", "auto_saved"]
+    )
+    check(page_retained, "投稿编辑页或已保存草稿列表未保留")
     return {"review_ready":not errors, "differences":errors, "manual":m["manual"],
             "draft_status":observed.get("draft_status"), "stop":"human_review"}
 

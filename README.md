@@ -11,6 +11,7 @@
 - **你改过的标题优先。** 草稿恢复后按网页上的完整标题核对，连空格和标点一起保留。
 - **封面分开检查。** 4:3 给首页推荐，16:9 给个人空间。支持独立构图时，分别选图再看预览。
 - **存完再打开。** 从草稿箱找到同一条稿件，核对简介、话题、封面和声明。缺了哪一项就列出来。
+- **制作和投稿分开。** 可以只做策划、HTML 逐帧画面、JIZURA 文字动效、配音字幕、混音和封面，最终发布仍由你亲自点击。
 
 ## 直接用成片投稿
 
@@ -82,6 +83,9 @@ $ty-bilibili-studio
 | [录制与剪辑](skills/ty-bilibili-studio/references/自动录制与剪辑.md) | 根据已有工程和素材编排录制、选镜和渲染，保留原始文件 |
 | [旁白与字幕](skills/ty-bilibili-studio/references/配音字幕与混音.md) | 默认给原始旁白加 10% 振幅，检查峰值及原声留白。字幕去句读，保留 `4:3`、`app.js` 等技术符号 |
 | [封面](skills/ty-bilibili-studio/references/封面制作规范.md) | 分别构图，缩到小图检查标题、人物和边缘 |
+| [HTML 视频与 JIZURA](skills/ty-bilibili-studio/references/HTML视频制作.md) | 用 JSON 时间轴组织真实素材，逐帧生成 HTML 画面，按字体角色和固定 seed 验收文字动效 |
+| [配乐与标准片尾](skills/ty-bilibili-studio/references/背景音乐选用.md) | 先查已有分轨和授权，再按旁白避让；完整视频默认预留一次四项片尾 |
+| [项目复盘与 Skill 协作](skills/ty-bilibili-studio/references/项目复盘与Skill协作.md) | 从源码、素材和验收记录提炼可复用方法，区分通用规则和本期参数 |
 | [活动](skills/ty-bilibili-studio/references/活动投稿检查.md) | 查官方细则、时长、首发要求和指定话题，等作者选择 |
 | [投稿与恢复](skills/ty-bilibili-studio/references/B站投稿实操.md) | 核对文件行的上传完成状态，保存后回读网页，再交给作者 |
 
@@ -95,6 +99,13 @@ TY Voice 的 `ty-tts` 与 FHL 图片生成是可选工具，需另行安装和�
 
 ## 开发与反馈
 
-在仓库根目录运行 `python -X utf8 -m unittest discover -s tests -v`。测试使用临时合成素材，覆盖旁白实际解码、字幕往返转换、文件错配、活动话题和草稿状态。欢迎在 [Issues](https://github.com/supart/ty-bilibili-studio/issues) 提供脱敏的复现步骤和实际结果。
+在仓库根目录使用 Python 3.11+ 运行：
+
+```sh
+PYTHONPATH=".:skills/ty-bilibili-studio/scripts" \
+  python -X utf8 -m unittest discover -s tests -v
+```
+
+测试使用临时合成素材，覆盖旁白实际解码、字幕往返转换、文件错配、活动话题和草稿状态。欢迎在 [Issues](https://github.com/supart/ty-bilibili-studio/issues) 提供脱敏的复现步骤和实际结果。
 
 方汤圆 · [@supart](https://github.com/supart) · [MIT License](LICENSE) · 独立开发，与哔哩哔哩官方无隶属关系。

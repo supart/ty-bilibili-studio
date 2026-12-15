@@ -1,8 +1,11 @@
 {
-  "voice": "短视频up主男青年",
+  "voice": "短视频男青年",
   "narration_gain": 1.10,
+  "outro_template": "assets/html-video/outro.json",
   "subtitle_policy": "zh_no_punctuation_spaces",
+  "title_max_chars": 80,
   "cover_ratios": ["16:9", "4:3"],
+  "cover_image_provider": "fhl-image-gen",
   "upload_mode": "ask",
   "final_submit": "human_only"
 }

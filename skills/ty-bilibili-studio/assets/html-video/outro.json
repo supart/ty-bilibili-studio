@@ -1,0 +1,109 @@
+{
+  "duration": 8.5,
+  "lead": 0.6,
+  "position": "right",
+  "narration": {
+    "style": "自然亲切，技术 UP 主分享结束时的轻松邀请，不夸张喊口号",
+    "lines": [
+      {
+        "text": "喜欢的朋友感谢你的一键三连加关注，",
+        "spoken": "喜欢的朋友，感谢你的一键三连加关注。",
+        "pause": 0.18,
+        "seed": 42
+      },
+      {
+        "text": "你的支持是我更新最大的动力。",
+        "spoken": "你的支持，是我更新最大的动力。",
+        "seed": 42
+      }
+    ]
+  },
+  "cues": [
+    {
+      "start": 0.6,
+      "end": 3.48,
+      "text": "喜欢的朋友 感谢你的一键三连加关注"
+    },
+    {
+      "start": 3.66,
+      "end": 6.46,
+      "text": "你的支持是我更新最大的动力"
+    }
+  ],
+  "icons": [
+    {
+      "label": "点赞",
+      "x": 1160,
+      "y": 619,
+      "appear": 0.74,
+      "hit": 2,
+      "color": "#74f4ea"
+    },
+    {
+      "label": "投币",
+      "x": 1358,
+      "y": 619,
+      "appear": 0.87,
+      "hit": 2.35,
+      "color": "#ffda8c"
+    },
+    {
+      "label": "收藏",
+      "x": 1556,
+      "y": 619,
+      "appear": 1,
+      "hit": 2.7,
+      "color": "#9eb9ff"
+    },
+    {
+      "label": "关注",
+      "x": 1754,
+      "y": 619,
+      "appear": 1.13,
+      "hit": 3.05,
+      "color": "#ff92b3"
+    }
+  ],
+  "titles": [
+    {
+      "text": "一键三连",
+      "start": 0.65,
+      "end": 7.8,
+      "preset": "ink",
+      "outroBox": [
+        1035,
+        0,
+        850
+      ],
+      "seed": 2052517659,
+      "motion": {
+        "inDur": 0.9,
+        "outDur": 0.8,
+        "track": 0.025,
+        "color": "#FFF9EC",
+        "accent": "#42DCE8",
+        "accentOn": false
+      }
+    },
+    {
+      "text": "加关注",
+      "start": 1.9,
+      "end": 7.8,
+      "preset": "ink",
+      "outroBox": [
+        1120,
+        191,
+        680
+      ],
+      "seed": 2052517660,
+      "motion": {
+        "inDur": 0.9,
+        "outDur": 0.8,
+        "track": 0.025,
+        "color": "#FFF9EC",
+        "accent": "#42DCE8",
+        "accentOn": true
+      }
+    }
+  ]
+}

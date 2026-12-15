@@ -1,4 +1,4 @@
 interface:
   display_name: "TY 方汤圆视频制作与 B 站投稿助手"
-  short_description: "制作视频，预检双比例封面，上传并核对 B 站草稿，由你决定发布"
-  default_prompt: "使用 $ty-bilibili-studio 核对我的成片和封面，按本期投稿方式填写 B 站草稿并保留编辑页，最后由我手动发布。"
+  short_description: "制作实测视频、中英旁白、JIZURA 动效和三连加关注片尾，核对 B 站草稿"
+  default_prompt: "使用 $ty-bilibili-studio 根据我的项目素材制作实测视频，按需使用 TY 配音、HTML 画面与 JIZURA 中文文字动效，保留可重建工程和验收记录，投稿时由我手动发布。"

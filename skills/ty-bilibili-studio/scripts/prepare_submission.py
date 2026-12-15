@@ -5,6 +5,11 @@ from pathlib import Path
 from inspect_video import inspect_video, inspect_cover
 
 
+TITLE_MAX_CHARS = json.loads(
+    (Path(__file__).resolve().parents[1] / "defaults.json").read_text(encoding="utf-8")
+)["title_max_chars"]
+
+
 def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
@@ -36,6 +41,8 @@ def validate(m, folder):
                   "state", "manual", "save_draft_if_available"):
         if field not in m:
             raise ValueError(f"submission.json 缺少字段：{field}")
+    if not isinstance(m["title"], str) or not m["title"].strip():
+        raise ValueError("缺少标题或标题格式有误")
     if not m["categories"] or not m["tags"] or not m["type"].strip():
         raise ValueError("请补充分区、标签和稿件类型")
     if not {"16:9"} <= set(m["covers"]) <= {"16:9", "4:3"}:
@@ -77,6 +84,10 @@ def validate(m, folder):
 def title_warnings(m):
     warnings = []
     title = m.get("title", "")
+    if len(title) > TITLE_MAX_CHARS:
+        warnings.append(
+            f"标题共 {len(title)} 字，超过 {TITLE_MAX_CHARS} 字上限；保留原文并提供精简候选，由作者决定"
+        )
     title_source = m.get("title_source")
     mode = m.get("submission_mode", "specified_event" if m.get("event") else "normal")
     rule = m.get("event") or {}
@@ -98,6 +109,7 @@ def preview(m, files):
     rule = m.get("event") or {}
     v = files["video"]
     text = [f"# {m['title']}", "", "本地预填清单，不代表网站已上传或存稿。", "",
+            f"标题共 {len(m['title'])} 字，上限 {TITLE_MAX_CHARS} 字。", "",
             f"视频：{v['name']} · {v['seconds']:.3f} 秒 · {v['width']}×{v['height']} · {v['fps']:g} fps",
             *[f"- {k}：{i['name']}" for k, i in files.items()], "",
             f"投稿模式：{m.get('submission_mode', 'specified_event' if rule else 'normal')}",
@@ -125,8 +137,9 @@ if __name__ == "__main__":
         with args.preview.open("x", encoding="utf-8") as f:
             f.write(preview(m,files))
     warnings = title_warnings(m)
-    print(json.dumps({"local_ok": True, "warnings": warnings,
+    print(json.dumps({"local_ok": not warnings, "warnings": warnings,
                       "submission_mode": m.get("submission_mode", "specified_event" if m.get("event") else "normal"),
                       "video": files["video"]["name"],
                       "seconds": files["video"]["seconds"], "title_chars": len(m["title"]),
+                      "title_max_chars": TITLE_MAX_CHARS,
                       "description_chars":len(m["description"]), "state":m["state"]}, ensure_ascii=False))

@@ -1,0 +1,32 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 16,
+  "seed": 42,
+  "background": "#061827",
+  "fonts": {},
+  "media": {},
+  "scenes": [
+    {"start": 0, "end": 4, "kind": "title", "eyebrow": "技术实测"},
+    {
+      "start": 4, "end": 8, "kind": "quote", "label": "演示文案",
+      "text": "把修改意见与对应画面放在一起",
+      "note": "使用真实反馈时填写 evidence 指向记录"
+    },
+    {
+      "start": 8, "end": 12, "kind": "code", "label": "示例代码",
+      "lines": ["const frameTime = frameIndex / fps;", "await renderFrame(frameTime);"],
+      "highlightLines": [1], "note": "示例代码用于说明逐帧输出"
+    },
+    {"start": 12, "end": 16, "kind": "title", "eyebrow": "观察结果"}
+  ],
+  "titles": [
+    {"start": 0, "end": 4, "text": "代码变成画面", "preset": "tech"},
+    {"start": 12, "end": 16, "text": "看见变化", "preset": "ink"}
+  ],
+  "cues": [
+    {"start": 4.4, "end": 7.6, "text": "选择有证据的改进 讲清原因和结果"},
+    {"start": 8.4, "end": 11.6, "text": "画面 配音 字幕共用时间轴"}
+  ]
+}
