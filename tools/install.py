@@ -11,7 +11,7 @@ def install(parent):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError(f"已有同名 Skill，未覆盖 / Already exists: {dest}")
     dest.mkdir(parents=True)
-    for item in ["SKILL.md", "defaults.json", "requirements.txt", "agents/openai.yaml",
+    for item in ["SKILL.md", "VERSION", "defaults.json", "requirements.txt", "agents/openai.yaml",
                  "assets/submission.example.json", "assets/observed.example.json"]:
         (dest / item).parent.mkdir(exist_ok=True)
         shutil.copyfile(src / item, dest / item)
