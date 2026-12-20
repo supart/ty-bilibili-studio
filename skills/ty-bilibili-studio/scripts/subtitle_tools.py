@@ -6,7 +6,6 @@ import unicodedata
 from pathlib import Path
 
 
-TECH_TOKEN = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z0-9_]+(?:[A-Za-z0-9_./:\\+-]*[A-Za-z0-9_])?(?![A-Za-z0-9_])")
 SRT_BLOCK = re.compile(
     r"(?m)^\s*(?P<index>\d+)\s*\n(?P<start>\d{2}:\d{2}:\d{2}[,.]\d{3})\s*-->\s*"
     r"(?P<end>\d{2}:\d{2}:\d{2}[,.]\d{3})[^\n]*\n(?P<text>.*?)(?=\n\s*\n|\Z)",
@@ -44,14 +43,30 @@ def ass_timestamp(seconds):
 
 
 def clean_text(text, terms=()):
-    literals = sorted({t for t in terms if t}, key=len, reverse=True)
-    tokens = re.compile("|".join([*(re.escape(t) for t in literals), TECH_TOKEN.pattern, r"[\s\S]"]))
-    parts = []
-    for match in tokens.finditer(text):
-        piece = match.group()
-        punct = len(piece) == 1 and unicodedata.category(piece).startswith("P")
-        parts.append(" " if punct and piece not in literals else piece)
-    return " ".join("".join(parts).split())
+    literals = sorted({term for term in terms if term}, key=len, reverse=True)
+
+    def clean_line(line):
+        parts = []
+        index = 0
+        while index < len(line):
+            literal = next((term for term in literals if line.startswith(term, index)), None)
+            if literal:
+                parts.append(literal)
+                index += len(literal)
+                continue
+            char = line[index]
+            # Preserve decimal points inside numeric version values such as 6.3.
+            if char == "." and index > 0 and index + 1 < len(line):
+                if line[index - 1].isdigit() and line[index + 1].isdigit():
+                    parts.append(char)
+                    index += 1
+                    continue
+            parts.append(" " if unicodedata.category(char)[0] in {"P", "S"} else char)
+            index += 1
+        return " ".join("".join(parts).split())
+
+    lines = [clean_line(line) for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    return "\n".join(line for line in lines if line)
 
 
 def parse_srt(text):
@@ -60,7 +75,7 @@ def parse_srt(text):
         cues.append({
             "start": timestamp_seconds(match.group("start")),
             "end": timestamp_seconds(match.group("end")),
-            "text": match.group("text").replace("\r", "").replace("\n", " "),
+            "text": match.group("text").replace("\r", ""),
         })
     return cues
 
@@ -89,7 +104,7 @@ def parse_ass(text):
                 raise ValueError("ASS Dialogue 字段数与 [Events] Format 不一致")
             row = dict(zip(keys, values))
             text_value = re.sub(r"(?<!\\)\{[^}]*}", "", row.get("text", ""))
-            text_value = text_value.replace(r"\N", " ").replace(r"\n", " ")
+            text_value = text_value.replace(r"\N", "\n").replace(r"\n", "\n")
             text_value = text_value.replace(r"\{", "{").replace(r"\}", "}").replace(r"\\", "\\")
             cues.append({
                 "start": timestamp_seconds(row["start"]),

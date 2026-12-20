@@ -15,5 +15,13 @@
   "draft_status": null,
   "editor_open": null,
   "draft_list_open": null,
-  "submitted": null
+  "submitted": null,
+  "timing": {
+    "file_selected_at": null,
+    "upload_complete_at": null,
+    "form_first_edit_at": null,
+    "form_ready_at": null,
+    "full_page_reads": null,
+    "upload_retries": null
+  }
 }

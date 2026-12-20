@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>TY · 逐句审片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172f30;font:16px/1.6 system-ui,sans-serif}main{max-width:1400px;margin:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:3vw;padding:2vw}aside{position:sticky;top:18px;align-self:start}video{background:#122426;display:block;width:100%;max-height:58vh;aspect-ratio:16/9;margin:12px 0}h1{font-size:24px;margin:0}h2{font-size:18px;border-top:1px solid #cbd6cd;padding-top:16px;margin:24px 0 0}p,small,details{font-size:14px;color:#4b6360;margin:6px 0 12px}button,label{font:inherit;border:0;border-radius:6px;color:inherit;cursor:pointer;text-align:left}label{display:inline-block;position:relative;background:#176c59;color:white;margin:2px 6px 2px 0;font-size:14px;padding:6px 10px}label:focus-within{outline:3px solid orange}input{width:100%;position:absolute;inset:0;opacity:0;cursor:pointer}button{display:flex;gap:14px;width:100%;background:white;padding:11px;margin-bottom:6px}button:hover,button.on{background:#cff2de}time{font:13px/2 monospace;color:#176c59}summary{cursor:pointer}#state{overflow-wrap:anywhere}strong{letter-spacing:.08em}section{min-width:0}
+@media(max-width:820px){main{display:block;padding:14px}aside{top:0;background:#f6f5ef;padding:6px 0}aside strong{display:none}video{max-height:32vh;margin:6px 0}h1{font-size:19px}}
+</style></head>
+<body><main><aside><strong>TY　逐句审片</strong><video controls playsinline></video>
+<label>载入审片版<input type="file" accept="video/*"></label><label>载入干净版<input type="file" accept="video/*"></label>
+<div id="switch"></div><p id="state" role="status">选择本机视频后点右侧或下方的句子跳转。文件仅在本地读取。</p></aside>
+<section>@@CONTENT@@</section></main>
+<script>
+const duration=@@DURATION@@,v=document.querySelector('video'),state=document.querySelector('#state'),files=[],links=[...document.querySelectorAll('[data-at]')];
+let target=0;
+function seek(t,play){
+ target=t;
+ if(v.readyState<1){state.textContent='已选第 '+t+' 秒，请载入视频';return}
+ if(t>=v.duration){state.textContent='此句超出视频时长，请检查版本';return}
+ v.currentTime=t;
+ if(play)v.play().catch(()=>state.textContent='请按播放器的播放键')
+}
+function show(i){
+ const playing=!v.paused;
+ if(v.readyState)target=v.currentTime;
+ v.onloadedmetadata=()=>{
+ state.textContent=files[i].name+' · '+v.duration.toFixed(2)+' 秒'+(Math.abs(v.duration-duration)>.05?' · 与脚本时长不符，请检查版本':'');
+ seek(target,playing)
+ };
+ v.onerror=()=>state.textContent='无法读取该视频，请选用浏览器支持的格式';
+ v.src=files[i].url;
+}
+document.querySelectorAll('input').forEach((input,i)=>input.onchange=()=>{
+ const f=input.files[0];if(!f)return;
+ if(files[i])URL.revokeObjectURL(files[i].url);
+ files[i]={name:f.name,url:URL.createObjectURL(f)};
+ const bar=document.querySelector('#switch');bar.replaceChildren();
+ if(files[0]&&files[1])files.forEach((file,j)=>{
+ const b=document.createElement('button');b.textContent=j?'切到干净版':'切到审片版';b.onclick=()=>show(j);bar.append(b)
+ });show(i)
+});
+links.forEach(b=>b.onclick=()=>seek(+b.dataset.at,true));
+v.ontimeupdate=()=>links.forEach(b=>b.classList.toggle('on',v.currentTime>=+b.dataset.at&&v.currentTime<+b.dataset.end));
+</script></body></html>

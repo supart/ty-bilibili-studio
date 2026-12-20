@@ -17,21 +17,83 @@ window.TY = (() => {
     ctx.restore();
   }
 
-  function wrap(text, maxWidth, size, role = 'body') {
-    ctx.font = font(role, size);
+  function wrap(text, maxWidth, size, role = 'body', weight = 400) {
+    ctx.font = `${weight} ${size}px "${fonts[role].family}"`;
     const lines = [];
-    for (const paragraph of text.split('\n')) {
+    const segmenter = typeof Intl.Segmenter === 'function'
+      ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+    const graphemes = value => segmenter
+      ? [...segmenter.segment(value)].map(part => part.segment)
+      : Array.from(value);
+    const width = value => ctx.measureText(value).width;
+    const appendLongToken = token => {
       let line = '';
-      for (const char of paragraph) {
-        if (line && ctx.measureText(line + char).width > maxWidth) {
+      for (const part of graphemes(token)) {
+        if (line && width(line + part) > maxWidth) {
           lines.push(line);
           line = '';
         }
-        line += char;
+        line += part;
       }
-      lines.push(line);
+      return line;
+    };
+    for (const paragraph of String(text).split(/\r?\n/)) {
+      if (!paragraph.trim()) continue;
+      const parts = paragraph.trim().match(/\s+|[^\s]+/gu) || [];
+      let line = '', pendingSpace = '';
+      for (const part of parts) {
+        if (/^\s+$/u.test(part)) {
+          if (line) pendingSpace = ' ';
+          continue;
+        }
+        const candidate = line ? `${line}${pendingSpace}${part}` : part;
+        pendingSpace = '';
+        if (width(candidate) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line) lines.push(line);
+        line = '';
+        if (width(part) <= maxWidth) line = part;
+        else line = appendLongToken(part);
+      }
+      if (line) lines.push(line);
     }
     return lines;
+  }
+
+  function subtitleLayoutReport() {
+    const W = spec.width, H = spec.height, u = W / 1920;
+    const contexts = [
+      { name: 'main', size: 42 * u, maxWidth: W * .84, weight: 400 },
+    ];
+    if (spec.outro) {
+      const k = Math.min(W / 960, H / 1080);
+      contexts.push({ name: 'outro', size: Math.min(48 * k, W / 21), maxWidth: W * .88, weight: 600 });
+    }
+    const layouts = [];
+    for (const [index, cue] of spec.cues.entries()) {
+      const manualLines = String(cue.text).split(/\r?\n/).filter(line => line.trim()).length;
+      for (const context of contexts) {
+        const lines = wrap(cue.text, context.maxWidth, context.size, 'body', context.weight);
+        ctx.font = `${context.weight} ${context.size}px "${fonts.body.family}"`;
+        const widths = lines.map(line => ctx.measureText(line).width);
+        const overflow = widths.some(value => value > context.maxWidth + .5);
+        layouts.push({
+          cue: index + 1, start: cue.start, end: cue.end, context: context.name,
+          manualLines, renderedLines: lines.length, autoWrapped: lines.length > manualLines,
+          lines, lineWidthsPx: widths.map(value => Math.round(value * 100) / 100),
+          safeWidthPx: Math.round(context.maxWidth * 100) / 100, overflow,
+        });
+      }
+    }
+    return {
+      cueCount: spec.cues.length,
+      layouts,
+      reviewCueIndexes: [...new Set(layouts.filter(item => item.autoWrapped || item.overflow).map(item => item.cue))],
+      warnings: layouts.filter(item => item.overflow).map(item =>
+        `Cue ${item.cue} (${item.context}) exceeds its subtitle safe width`),
+    };
   }
 
   async function image(url) {
@@ -133,6 +195,7 @@ window.TY = (() => {
         enter: t.cut.enter, hold: t.cut.hold, exit: t.cut.exit, treat: t.cut.treat,
         inDur: t.cut.inDur, outDur: t.cut.outDur, project: t.project,
       })),
+      subtitleLayout: subtitleLayoutReport(),
     };
   }
 
@@ -179,7 +242,7 @@ window.TY = (() => {
     if (cue) {
       ctx.save();
       const size = Math.min(48 * k, W / 21);
-      const lines = wrap(cue.text, W * .88, size);
+      const lines = wrap(cue.text, W * .88, size, 'body', 600);
       ctx.font = `600 ${size}px "${fonts.body.family}"`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       ctx.lineWidth = 7 * k; ctx.strokeStyle = '#03111dea'; ctx.fillStyle = '#fffef8';
@@ -252,13 +315,19 @@ window.TY = (() => {
     const cue = !inOutro && spec.cues.find(c => c.start <= t && t < c.end);
     if (cue) {
       const lines = wrap(cue.text, W * .84, 42 * u);
-      ctx.fillStyle = 'rgba(1,10,18,.8)';
-      ctx.fillRect(W * .06, H * .88 - (lines.length - 1) * 54 * u, W * .88, lines.length * 54 * u + 16 * u);
+      if (spec.subtitleBackground !== false) {
+        ctx.fillStyle = 'rgba(1,10,18,.8)';
+        ctx.fillRect(W * .06, H * .88 - (lines.length - 1) * 54 * u, W * .88, lines.length * 54 * u + 16 * u);
+      }
       lines.forEach((line, i) => {
         ctx.font = font('body', 42 * u);
         const x = (W - ctx.measureText(line).width) / 2;
         fitText(line, x, H * .915 - (lines.length - 1 - i) * 54 * u, W * .84, 42 * u);
       });
+    }
+    if (spec.outro?.blackStart !== undefined && t >= spec.outro.blackStart) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
     }
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     const result = await fetch(`/frame/${n}`, { method: 'POST', body: blob });

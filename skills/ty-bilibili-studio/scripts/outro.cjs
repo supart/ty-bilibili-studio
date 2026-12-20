@@ -41,8 +41,9 @@ function prepareOutro(opt, validate) {
     }
   }
   const duration = opt.duration ? Number(opt.duration) :
-    Math.max(template.duration, seconds(cues.at(-1).end + 1.5));
-  if (duration < cues.at(-1).end + .85) throw Error('Leave time for the voice to finish before the fade');
+    Math.max(template.duration, seconds(cues.at(-1).end + defaults.outro_black_tail_seconds));
+  if (duration < cues.at(-1).end + defaults.outro_black_tail_seconds)
+    throw Error(`Leave at least ${defaults.outro_black_tail_seconds} seconds of black after the final caption`);
   const end = seconds(start + duration);
   const scene = { start, end, kind: 'title' };
   if (opt.background) {
@@ -57,7 +58,8 @@ function prepareOutro(opt, validate) {
   for (const c of cues) spec.cues.push({ ...c, start: seconds(start + c.start), end: seconds(start + c.end) });
   for (const title of titles) spec.titles.push({ ...title, start: seconds(start + title.start),
     end: seconds(end - (template.duration - title.end)) });
-  spec.outro = { start, end, position: opt.position || template.position, icons,
+  spec.outro = { start, end, blackStart: seconds(end - defaults.outro_black_tail_seconds),
+    position: opt.position || template.position, icons,
     voice, narrationStart: seconds(start + lead), timing: opt.timing ? 'ty' : 'draft' };
   validate(spec);
   const dest = path.resolve(opt['init-outro']);
@@ -72,6 +74,12 @@ function validateOutro(spec) {
   if (!o) return;
   if (!(Number.isFinite(o.start) && o.start >= 0 && o.start < o.end && o.end === spec.duration) ||
       !['left', 'center', 'right'].includes(o.position)) throw Error('Invalid outro timing or position');
+  const blackTail = defaults.outro_black_tail_seconds;
+  const lastCaption = spec.cues.filter(c => c.start >= o.start && c.start < o.end)
+    .reduce((last, cue) => Math.max(last, cue.end), o.start);
+  if (!Number.isFinite(o.blackStart) || o.blackStart < lastCaption - 1e-6 ||
+      o.end - o.blackStart < blackTail - 1e-6)
+    throw Error(`Outro needs at least ${blackTail} seconds of black after its final caption`);
   if (!Array.isArray(o.icons) || o.icons.map(a => a.label).join('/') !== '点赞/投币/收藏/关注')
     throw Error('Expected four outro icons in order');
   for (const [i, a] of o.icons.entries()) {

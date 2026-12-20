@@ -41,6 +41,8 @@ $ty-bilibili-studio
 
 本地工具使用 **Python 3.11+**。请先准备 `ffmpeg` 和 `ffprobe`，确保终端能运行这两个命令。建议在独立 Python 环境内安装依赖。以下命令从你放置项目的位置开始运行。
 
+也可以从 [Releases](https://github.com/supart/ty-bilibili-studio/releases/latest) 下载指定版本的 Skill 压缩包。解压后，将 `ty-bilibili-studio` 文件夹复制到你的 skills 目录。版本号、更新内容和校验文件都随对应 Release 提供。
+
 ```sh
 git clone https://github.com/supart/ty-bilibili-studio.git
 cd ty-bilibili-studio
@@ -107,5 +109,7 @@ PYTHONPATH=".:skills/ty-bilibili-studio/scripts" \
 ```
 
 测试使用临时合成素材，覆盖旁白实际解码、字幕往返转换、文件错配、活动话题和草稿状态。欢迎在 [Issues](https://github.com/supart/ty-bilibili-studio/issues) 提供脱敏的复现步骤和实际结果。
+
+维护者发布步骤见 [RELEASING.md](RELEASING.md)。
 
 方汤圆 · [@supart](https://github.com/supart) · [MIT License](LICENSE) · 独立开发，与哔哩哔哩官方无隶属关系。

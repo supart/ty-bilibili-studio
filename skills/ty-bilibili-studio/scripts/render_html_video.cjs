@@ -115,7 +115,7 @@ async function main() {
   node scripts/render_html_video.cjs --list-fonts
   node scripts/render_html_video.cjs --init PROJECT
   node scripts/render_html_video.cjs --init-outro NEW_DIR [--config BODY.json] [--background CLIP --offset 0]
-    [--voice VOICE --timing OUTRO_TY_REPORT.json] [--position left|center|right] [--duration 8.5]
+    [--voice VOICE --timing OUTRO_TY_REPORT.json] [--position left|center|right] [--duration SECONDS]
   node scripts/render_html_video.cjs --jizura REPO --preset ink --text 代码造鲸 --out NEW_DIR --preview
   node scripts/render_html_video.cjs --jizura REPO --config timeline.json --out NEW_DIR --preview
 
@@ -123,10 +123,11 @@ Options
   --font sets all roles. --display-font, --brush-font and --mono-font override individual roles
   Brush titles default to bundled Ma Shan Zheng if no brush or all-role font is provided
   --transparent preserves PNG alpha. H.264 preview always has the configured background
+  and the standard outro requires three seconds of black after its final caption.
   --width 1920 --height 1080 --fps 30 --duration 4 --seed 42
   --playwright MODULE_PATH --browser chrome|bundled
 
-The output contains PNG frames, three sample frames per title, resolved timeline and a render report.
+The output contains PNG frames, three sample frames per title, a midpoint sample per subtitle cue, a resolved timeline and a render report.
 Media paths in JSON are relative to the JSON file. Audio is an optional pre-mixed track in audio.src.
 No TTS or image/video generation is invoked by this renderer.`);
     return;
@@ -247,6 +248,12 @@ No TTS or image/video generation is invoked by this renderer.`);
       sampleAt.get(n).push(`${String(i + 1).padStart(2, '0')}-${title.preset || 'tech'}-${part}.png`);
     }
   });
+  spec.cues.forEach((cue, i) => {
+    const time = (cue.start + cue.end) / 2;
+    const n = Math.max(0, Math.min(frameCount - 1, Math.floor(time * spec.fps)));
+    if (!sampleAt.has(n)) sampleAt.set(n, []);
+    sampleAt.get(n).push(`cue-${String(i + 1).padStart(3, '0')}-mid.png`);
+  });
   const html = fs.readFileSync(path.join(assets, 'html-video/stage.html'), 'utf8')
     .replace('<!-- JIZURA_SCRIPTS -->', scriptNames.map(n => `<script src="/jizura/${n}"></script>`).join('\n'));
   routes.set('/stage.js', path.join(assets, 'html-video/stage.js'));
@@ -339,6 +346,7 @@ No TTS or image/video generation is invoked by this renderer.`);
     requestedDuration: spec.duration, encodedDuration: frameCount / spec.fps, pngAlpha: Boolean(spec.transparent),
     jizura: { repo, version: fs.readFileSync(path.join(repo, 'VERSION'), 'utf8').trim(), sourceHash, scriptNames },
     fonts: fontReports, browser: result, media: mediaReport, audio: audioReport, video,
+    subtitleLayout: result.subtitleLayout,
     blockedNetworkRequests: [...blocked], sampleFiles: fs.readdirSync(samples), errors,
     verification: { completeFrameSequence: true, completeVideoDecode: Boolean(video), humanVisualReview: 'pending', humanListeningReview: 'pending' },
   };
