@@ -49,7 +49,10 @@ def sha256_file(path: Path) -> str:
 
 
 HISTORY = re.compile(r"(^|/)(records|history|backups?|archive|旧版[^/]*|历史[^/]*|修订前[^/]*|备份[^/]*)(/|$)", re.I)
-VERSION = re.compile(r"(?<![a-z0-9])v\d+(?:\.\d+)*", re.I)
+VERSION = re.compile(
+    r"(?<![a-z0-9])(?:v\d+(?:\.\d+)*|\d{8}-r\d{2,})(?![a-z0-9])",
+    re.I,
+)
 VIDEO = {".mp4", ".m4v", ".mov", ".mkv", ".webm"}
 
 
@@ -296,6 +299,7 @@ def write_archive(
     skill_snapshot_root = output / "TY_Skill快照"
     skill_files = [
         skill_root / "SKILL.md",
+        skill_root / "references" / "视频版本命名.md",
         skill_root / "references" / "项目复盘与Skill协作.md",
         skill_root / "scripts" / "archive_video_project.py",
     ]
@@ -463,7 +467,7 @@ def main() -> int:
         description="为视频工程生成文件清单、SHA-256、依赖线索和新窗口交接说明，不改动源素材。"
     )
     parser.add_argument("project_root", help="视频工程根目录")
-    parser.add_argument("--current-version", default="", help="当前成片版本号，例如 V2")
+    parser.add_argument("--current-version", default="", help="当前成片版本号，例如 V2 或 20261227-R04")
     parser.add_argument("--exclude", action="append", default=[], help="排除相对路径或 glob，可重复指定")
     parser.add_argument("--date", default="", help="归档日期 YYYY-MM-DD，默认使用本机日期")
     parser.add_argument("--package", action="store_true", help="显式创建包含清单文件的工程 ZIP")
