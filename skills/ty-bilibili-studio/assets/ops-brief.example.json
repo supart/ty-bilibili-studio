@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-31T00:00:00+00:00",
+  "project_root": "E:/AI/example-project",
+  "profile": {
+    "path": "project_profile.json",
+    "requested_mode": "auto"
+  },
+  "mode": "general",
+  "mode_detection": {
+    "mode": "general",
+    "confidence": 0.86,
+    "needs_user_choice": false,
+    "reasons": [
+      "未发现 Toy 专属项目证据，按通用 B 站视频处理"
+    ]
+  },
+  "goal": "提高视频观看完成度和账号增长",
+  "source_policy": {
+    "priority": [
+      "project_evidence",
+      "current_official_source",
+      "fixed_archive",
+      "operating_hypothesis"
+    ],
+    "live_search_required_before": [
+      "选题和活动选择",
+      "打开投稿页前",
+      "Toy 绑定或推流申请前"
+    ]
+  },
+  "sources": {
+    "project": [],
+    "fixed": [],
+    "live": []
+  },
+  "strategy": {
+    "primary_goal": "提高视频观看完成度和账号增长",
+    "secondary_goals": [
+      "清晰传达项目价值",
+      "提高有效互动"
+    ],
+    "hook": "先展示观众能看见的结果，再解释过程和依据",
+    "formats": [],
+    "required_actions": []
+  },
+  "submission": {
+    "mode": "normal",
+    "required_fields": [
+      "title",
+      "description",
+      "type",
+      "categories",
+      "tags",
+      "ai_note",
+      "covers"
+    ],
+    "manual_gate": "作者最终点击投稿",
+    "draft_policy": "可在作者授权后填写并保存草稿"
+  },
+  "review_plan": {
+    "record_after_publish": [
+      "BVID 和最终标题",
+      "视频公开页字段",
+      "试玩、复玩、分享和互动的可核验数据"
+    ],
+    "unknown_policy": "页面未显示或无法读取的值记录为未核实"
+  },
+  "warnings": []
+}

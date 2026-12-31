@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "review_date": "2026-12-31",
+  "project": "<项目名>",
+  "brief_path": "../运营资料/运营简报.json",
+  "publication_record_path": "../B站发布详情页.md",
+  "source": {
+    "bilibili_video_url": "https://www.bilibili.com/video/<BV...>/",
+    "toy_url": "",
+    "toy_cli_export": "",
+    "author_export": "",
+    "checked_at": "2026-12-31T12:00:00+08:00"
+  },
+  "metrics": {
+    "views": null,
+    "likes": null,
+    "coins": null,
+    "favorites": null,
+    "comments": null,
+    "shares": null,
+    "followers_gained": null,
+    "toy_valid_starts": null,
+    "toy_replays": null,
+    "toy_shares": null
+  },
+  "funnel": {
+    "video_to_toy_clicks": null,
+    "toy_click_to_valid_start": null,
+    "valid_start_to_replay": null
+  },
+  "evidence": [
+    {
+      "metric": "toy_replays",
+      "value": null,
+      "source": "未核实",
+      "status": "unknown",
+      "note": "页面或导出数据未提供时保留未核实"
+    }
+  ],
+  "findings": [
+    "<由真实数据支持的发现>"
+  ],
+  "next_actions": [
+    "<下一期只保留一到两个可验证改动>"
+  ],
+  "unknowns": [
+    "<无法读取或尚未达到观察窗口的数据>"
+  ]
+}

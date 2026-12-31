@@ -14,6 +14,29 @@ def load(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
 
 
+def ops_brief_info(manifest, folder):
+    spec = manifest.get("ops_brief")
+    if not isinstance(spec, dict) or not spec.get("path"):
+        return None
+    path = (folder / spec["path"]).resolve()
+    if not path.is_file():
+        return {"path": str(path), "available": False}
+    try:
+        brief = load(path)
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return {"path": str(path), "available": False}
+    if not isinstance(brief, dict):
+        return {"path": str(path), "available": False}
+    return {
+        "path": str(path),
+        "available": True,
+        "mode": brief.get("mode"),
+        "goal": brief.get("goal"),
+        "needs_user_choice": brief.get("mode_detection", {}).get("needs_user_choice"),
+        "warnings": brief.get("warnings", []),
+    }
+
+
 def validate(m, folder):
     if (m.get("stop") != "human_review" or m.get("submitted") is not False
             or m.get("scheduled") is not False):
@@ -108,11 +131,16 @@ def title_warnings(m):
 def preview(m, files):
     rule = m.get("event") or {}
     v = files["video"]
+    brief = ops_brief_info(m, folder=m.get("_manifest_folder", Path(".")))
     text = [f"# {m['title']}", "", "本地预填清单，不代表网站已上传或存稿。", "",
             f"标题共 {len(m['title'])} 字，上限 {TITLE_MAX_CHARS} 字。", "",
             f"视频：{v['name']} · {v['seconds']:.3f} 秒 · {v['width']}×{v['height']} · {v['fps']:g} fps",
             *[f"- {k}：{i['name']}" for k, i in files.items()], "",
             f"投稿模式：{m.get('submission_mode', 'specified_event' if rule else 'normal')}",
+            *([f"运营简报：{brief['mode']} · {brief.get('goal') or '未记录'}",
+               *[f"运营简报警告：{warning}" for warning in brief.get("warnings", [])]]
+              if brief and brief.get("available") else
+              ([f"运营简报：未找到 {brief['path']}"] if brief else [])),
             *([f"活动选择：{'已由作者确认' if m.get('event_confirmed') else '等待作者选择'}",
                f"候选清单：{m['event_candidates']}"] if m.get("submission_mode") == "discover_event" else []),
             *([f"待作者确认：{warning}" for warning in title_warnings(m)]),
@@ -130,6 +158,7 @@ if __name__ == "__main__":
     ap.add_argument("--preview", type=Path)
     args = ap.parse_args()
     m = load(args.manifest)
+    m["_manifest_folder"] = args.manifest.parent
     files = validate(m, args.manifest.parent)
     if args.preview:
         if args.preview.suffix.lower() != ".md":

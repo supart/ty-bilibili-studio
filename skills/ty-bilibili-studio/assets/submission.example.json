@@ -8,6 +8,10 @@
   "categories": ["软件应用"],
   "tags": ["视频剪辑", "封面设计"],
   "ai_note": "",
+  "ops_brief": {
+    "path": "../运营资料/运营简报.json",
+    "mode": "general"
+  },
   "manual": ["检查预览和素材授权，由作者决定是否发布"],
   "state": "prepared",
   "stop": "human_review",

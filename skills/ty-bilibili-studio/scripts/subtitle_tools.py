@@ -61,6 +61,18 @@ def clean_text(text, terms=()):
                     parts.append(char)
                     index += 1
                     continue
+            # Preserve technical ratios such as 4:3.
+            if char == ":" and index > 0 and index + 1 < len(line):
+                if line[index - 1].isdigit() and line[index + 1].isdigit():
+                    parts.append(char)
+                    index += 1
+                    continue
+            # Preserve model/version separators such as GPT-6.3.
+            if char == "-" and index > 0 and index + 1 < len(line):
+                if line[index - 1].isalnum() and line[index + 1].isalnum():
+                    parts.append(char)
+                    index += 1
+                    continue
             parts.append(" " if unicodedata.category(char)[0] in {"P", "S"} else char)
             index += 1
         return " ".join("".join(parts).split())

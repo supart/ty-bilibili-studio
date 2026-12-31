@@ -1,0 +1,6 @@
+{
+  "mode": "auto",
+  "project_type": "general",
+  "goal": "提高视频观看完成度和账号增长",
+  "notes": "mode 可改为 toy 或 general，显式值优先于自动判断"
+}

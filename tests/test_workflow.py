@@ -70,7 +70,7 @@ class StudioTests(unittest.TestCase):
         self.assertEqual(subprocess.run([*cli, src], capture_output=True).returncode, 2)
         out = self.directory / "captions"
         subprocess.run([*cli, src, "--out-dir", out], check=True, capture_output=True)
-        self.assertIn("看 GPT 6.3 比例 4 3", (out / "in.srt").read_text(encoding="utf-8-sig"))
+        self.assertIn("看 GPT-6.3 比例 4:3", (out / "in.srt").read_text(encoding="utf-8-sig"))
         subprocess.run([*cli, out / "in.cues.json", "--compare", out / "in.srt",
                         out / "in.ass", "--duration", "2"], check=True, capture_output=True)
 
