@@ -10,7 +10,7 @@ node scripts/render_html_video.cjs --init 项目/介绍片工程
 
 得到可编辑的 `timeline.json`。按实际素材填写字体、场景、关键词与字幕。模板文字明确为示例，引用作者反馈和源码时换成真实内容，并在对应对象附上 `evidence` 记录来源。`evidence` 供制作复核，不直接画到视频。
 
-制作完整视频时，正文完成后默认用 [标准片尾](标准片尾.md) 的 `--init-outro` 生成含片尾的新时间轴，把下方 `--config` 换成该时间轴并设置全片混音。普通 `--init` 仅建正文示例，`--config` 渲染时严格按已有时间轴输出，便于重建和制作局部试样。
+方汤圆新片先渲染正文和无叠字的尾镜头，按[固定漫画片尾](标准片尾.md)用 `scripts/render_comic_outro.py` 合成后接回一次，不填 `spec.outro`。只有明确重建[旧版水墨片尾](旧版水墨片尾.md)才调用 `--init-outro`。普通 `--init` 仅建正文示例，`--config` 渲染时严格按已有时间轴输出，便于重建和制作局部试样。
 
 ```bash
 node scripts/render_html_video.cjs \
@@ -40,7 +40,7 @@ Node.js 通过工作项目或技能目录的依赖寻找 Playwright，也支持 
 | scenes | title、video、compare、quote 或 code 场景 |
 | titles | JIZURA 标题，使用独立起止时间和模板 |
 | cues | 已清洗的字幕文本和起止时间 |
-| outro | 标准片尾区间、位置、图标、声线与旁白起点，生成方式见[标准片尾](标准片尾.md) |
+| outro | 仅旧版水墨片尾区间、位置、图标、声线与旁白起点，见[旧版水墨片尾](旧版水墨片尾.md) |
 | audio.src | 可选的已完成混音轨，编码时补齐尾部静音或裁到片长 |
 
 场景示例可以替换示例工程中的 `media/scenes`。路径相对于 JSON，素材只读，音频在混音阶段处理。

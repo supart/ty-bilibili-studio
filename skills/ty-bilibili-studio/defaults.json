@@ -1,6 +1,13 @@
 {
   "voice": "短视频男青年",
   "narration_gain": 1.10,
+  "channel_style": "fangtangyuan-comic-v1",
+  "title_renderer": "scripts/locked_comic_titles.py",
+  "outro_renderer": "scripts/render_comic_outro.py",
+  "outro_draw": "scripts/comic_outro.py",
+  "outro_sound": "scripts/comic_outro_sfx.py",
+  "outro_spoken": "感谢你的一键三连加关注！",
+  "outro_fade_seconds": 3,
   "outro_template": "assets/html-video/outro.json",
   "subtitle_policy": "zh_no_punctuation_spaces",
   "outro_black_tail_seconds": 3,

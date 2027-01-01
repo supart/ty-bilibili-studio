@@ -2,7 +2,21 @@
 
 [简体中文](README.md) · **English** · [MIT](LICENSE)
 
-A Codex skill by [方汤圆](https://github.com/supart) for creators who publish on Bilibili. Give Codex a finished video, two covers and your copy. It can check the files, fill in the official upload form, save a draft and reopen it for review. **You decide when to publish.**
+A Codex skill by [方汤圆](https://github.com/supart) for producing videos and preparing Bilibili drafts. **You decide when to publish.**
+
+## Live2D narration · Same voice, different performance
+
+https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81
+
+`0:00` Mouth only → `0:03.73` Full performance → `0:07.47` Side by side
+
+Both takes use the same Chinese voice track and mouth movement. Watch the eyes and head turn before the second take's first word. [Open the video separately](https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81).
+
+## Character narration and coded video
+
+Start with your own isolated speech or the [optional TY voice workflow](skills/ty-bilibili-studio/references/npc-voice.md). The [dialogue tools](skills/ty-bilibili-studio/references/npc-dialogue.md) extract mouth opening from the audio and export frames for your own character rig. Direct gaze and gestures separately, then compare lip movement alone against the full performance at the same timestamp.
+
+The [comic titles](skills/ty-bilibili-studio/references/漫画字与动作节拍.md) and [outro](skills/ty-bilibili-studio/references/标准片尾.md) are drawn in code. Supply the specified font locally. The [optional watermark guide](skills/ty-bilibili-studio/references/防伪水印.md) covers bouncing and collision checks. The [release archive](https://github.com/supart/ty-bilibili-studio/releases/latest) excludes character models, voice samples and the locked comic font.
 
 ## Install
 

@@ -1,17 +1,46 @@
-![TY Bilibili Studio · 视频制作与 B 站投稿助手 · 发布由你决定](docs/ty-studio.png)
-
 # TY Bilibili Studio
 
 **简体中文** · [English](README.en.md) · [离线试跑](#离线试跑) · [直接用成片投稿](#直接用成片投稿) · [MIT](LICENSE)
 
+## Live2D 角色解说 · 同一句台词，为什么第二遍更像在说话？
+
+https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81
+
+**10 秒有声对照**　`0:00` 只动嘴 → `0:03.73` 完整表演 → `0:07.47` 左右同屏
+
+先看嘴，再看眼睛。前两遍用同一段中文配音，嘴巴跟着声音自动开合。第二遍让角色先瞥一眼、再转头接话。最后左右同屏，听同一句致谢。
+
+[用自己的角色试一遍](skills/ty-bilibili-studio/references/npc-dialogue.md) · [从外语参考到中文配音](skills/ty-bilibili-studio/references/npc-voice.md) · [单独打开视频](https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81)
+
+这里展示的是录制视频。角色模型、贴图和音色样本不随工具分发。想看怎样把一次操作剪成几个镜头，可以读[角色试玩与技术拆解](skills/ty-bilibili-studio/references/角色试玩与技术拆解.md)。
+
+## 从视频制作到投稿
+
 把成片、两张封面和文案交给 Codex，让它核对文件，在 B 站创作中心上传、填表、保存草稿，再把编辑页交还给你。**最终发布由你亲自点击。**
 
-我是独立开发者方汤圆。第一次做游戏宣传片时，我在上传过程中改了标题，还要给首页和个人空间分别换封面。第二次，我把这些操作做成了一个 Skill，拿它上传了介绍这个 Skill 的视频。这个仓库保留了我最在意的三个细节。
+我是独立开发者方汤圆。第一次做游戏宣传片时，我在上传过程中改了标题，还要给首页和个人空间分别换封面。第二次，我把这些操作做成了一个 Skill，拿它上传了介绍这个 Skill 的视频。这个仓库保留了我最在意的几个细节。
 
 - **你改过的标题优先。** 草稿恢复后按网页上的完整标题核对，连空格和标点一起保留。
 - **封面分开检查。** 4:3 给首页推荐，16:9 给个人空间。支持独立构图时，分别选图再看预览。
-- **存完再打开。** 从草稿箱找到同一条稿件，核对简介、话题、封面和声明。缺了哪一项就列出来。
+- **存完核对。** 先在草稿列表核对保存结果。你明确要求复查时，再打开指定稿件核对简介、话题、封面和声明。
 - **制作和投稿分开。** 可以只做策划、HTML 逐帧画面、JIZURA 文字动效、配音字幕、混音和封面，最终发布仍由你亲自点击。
+
+## 用自己的角色做解说
+
+从 [下载页](https://github.com/supart/ty-bilibili-studio/releases/latest) 获取完整 Skill，或者直接读下面的源码。可以只做本地视频，不登录 B 站。
+
+| 想实现的效果 | 入口 |
+| --- | --- |
+| 让角色说中文 | 用自己的单人干声或 [TY 中文母本工作流](skills/ty-bilibili-studio/references/npc-voice.md)。逐句确定音色和读法。 |
+| 看同一段话只动嘴和完整表演的差别 | [口型与表演](skills/ty-bilibili-studio/references/npc-dialogue.md)从声音自动提取开合，另外编排转头、视线和眉眼。[导出帧表](skills/ty-bilibili-studio/scripts/npc_video_frames.mjs)供视频逐帧渲染。自备模型及其参数映射。 |
+| 做立体标题、三连动画和渐黑片尾 | [漫画字](skills/ty-bilibili-studio/references/漫画字与动作节拍.md)与[三连片尾](skills/ty-bilibili-studio/references/标准片尾.md)由源码绘制。需自备指定版本的字体。 |
+| 做 DVD 式滑动署名 | [可选防伪水印规则](skills/ty-bilibili-studio/references/防伪水印.md)含多点碰撞、反弹和逐帧验收方法。 |
+
+```text
+$ty-bilibili-studio
+用目录里的角色模型和中文干声做一句解说。先确认嘴部参数，
+给我一份能在同一时刻切换「只动嘴」和「完整表演」的本地预览。
+```
 
 ## 直接用成片投稿
 
