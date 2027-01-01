@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81
 
 `0:00` Mouth only → `0:03.73` Full performance → `0:07.47` Side by side
 
-Both takes use the same Chinese voice track and mouth movement. Watch the eyes and head turn before the second take's first word. [Open the video separately](https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81).
+Both takes use the same Chinese voice track and mouth movement. Watch the eyes and head turn before the second take's first word. [Watch the demo on the release page](https://github.com/supart/ty-bilibili-studio/releases/tag/v0.2.11).
 
 ## Character narration and coded video
 

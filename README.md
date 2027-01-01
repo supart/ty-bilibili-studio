@@ -10,7 +10,7 @@ https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81
 
 先看嘴，再看眼睛。前两遍用同一段中文配音，嘴巴跟着声音自动开合。第二遍让角色先瞥一眼、再转头接话。最后左右同屏，听同一句致谢。
 
-[用自己的角色试一遍](skills/ty-bilibili-studio/references/npc-dialogue.md) · [从外语参考到中文配音](skills/ty-bilibili-studio/references/npc-voice.md) · [单独打开视频](https://github.com/user-attachments/assets/7254d471-ce39-4c76-9da7-a76f6b6f2a81)
+[用自己的角色试一遍](skills/ty-bilibili-studio/references/npc-dialogue.md) · [从外语参考到中文配音](skills/ty-bilibili-studio/references/npc-voice.md) · [在发布页观看演示](https://github.com/supart/ty-bilibili-studio/releases/tag/v0.2.11)
 
 这里展示的是录制视频。角色模型、贴图和音色样本不随工具分发。想看怎样把一次操作剪成几个镜头，可以读[角色试玩与技术拆解](skills/ty-bilibili-studio/references/角色试玩与技术拆解.md)。
 
